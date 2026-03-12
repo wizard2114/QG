@@ -1,0 +1,286 @@
+Create a map of your own residential area 
+1. Add 4 Area (id, name) 
+2. Add 4 Garden (id, name) 
+3. Add 2 Highways (id, name) 
+4. Add 2 railway track (id, name, line) 
+5. Add 5 Railway stations( id, name, line) 
+6. Add 5 Restaurants (id, name)        [At least 2 should be inside any garden] 
+7. Add 5 Hospitals 
+8. Add 10 Building / residential compound / Business Park.
+
+For this GIS practical, you need to create your own residential area map and add different features (areas, gardens, highways, etc.) with attributes.
+These steps work easily in QGIS (commonly used in GIS practical exams).
+
+1️⃣ Create a New Project
+
+Open QGIS.
+
+Click Project → New.
+
+Set Project CRS
+
+Bottom right corner → click CRS → select WGS 84 (EPSG:4326).
+
+Create Layers and Add Features
+
+Each category will be created as a new shapefile layer.
+
+1️⃣ Add Area Layer (Polygon)
+
+Click Layer → Create Layer → New Shapefile Layer.
+
+Select:
+
+Geometry Type: Polygon
+
+Add fields:
+
+id → Integer
+
+name → Text
+
+Click OK and save as Area.shp.
+
+Select Area layer → Toggle Editing (pencil icon).
+
+Click Add Polygon Feature tool.
+
+Draw 4 areas on map.
+
+Enter attributes:
+
+id: 1,2,3,4
+
+name: Area1, Area2, Area3, Area4
+
+Save edits.
+
+2️⃣ Add Garden Layer (Polygon)
+
+Layer → Create Layer → New Shapefile Layer
+
+Geometry: Polygon
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Save as Garden.shp.
+
+Enable Editing Mode.
+
+Use Add Polygon Feature.
+
+Draw 4 gardens.
+
+Fill attributes.
+
+Example:
+
+id	name
+1	Garden A
+2	Garden B
+3	Garden C
+4	Garden D
+3️⃣ Add Highways (Line)
+
+Layer → Create Layer → New Shapefile Layer
+
+Geometry: Line
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Save as Highway.shp
+
+Enable Editing.
+
+Use Add Line Feature.
+
+Draw 2 highways.
+
+Example:
+
+id	name
+1	NH66
+2	Coastal Highway
+4️⃣ Add Railway Track (Line)
+
+Create new layer.
+
+Geometry: Line
+
+Fields:
+
+id → Integer
+
+name → Text
+
+line → Text
+
+Save as RailwayTrack.shp
+
+Draw 2 railway tracks.
+
+Example:
+
+id	name	line
+1	Konkan Line	Main
+2	Local Line	Branch
+5️⃣ Add Railway Stations (Point)
+
+Layer → New Shapefile Layer
+
+Geometry: Point
+
+Fields:
+
+id → Integer
+
+name → Text
+
+line → Text
+
+Save as Station.shp
+
+Use Add Point Feature.
+
+Add 5 stations on railway line.
+
+Example:
+
+id	name	line
+1	Station A	Main
+2	Station B	Main
+3	Station C	Main
+4	Station D	Branch
+5	Station E	Branch
+6️⃣ Add Restaurants (Point)
+
+⚠ Requirement: At least 2 restaurants inside gardens
+
+Create new layer.
+
+Geometry: Point
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Save as Restaurant.shp
+
+Add 5 points.
+
+Place 2 restaurants inside garden polygons.
+
+Example:
+
+id	name
+1	Food Hub
+2	Garden Cafe
+3	Spice Corner
+4	Green Bites
+5	Sea View
+7️⃣ Add Hospitals (Point)
+
+Create Point layer
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Add 5 hospitals.
+
+Example:
+
+id	name
+1	City Hospital
+2	Care Clinic
+3	Health Center
+4	Life Care
+5	Sunrise Hospital
+8️⃣ Add Buildings / Residential / Business Park
+
+Create new layer.
+
+Geometry: Polygon
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Save as Building.shp
+
+Draw 10 buildings.
+
+Example:
+
+id	name
+1	Sunrise Apartment
+2	Green Residency
+3	Ocean View
+4	Business Park
+5	Sky Tower
+6	Palm Residency
+7	Hill View
+8	Lake Residency
+9	Corporate Park
+10	City Complex
+9️⃣ Save and Style the Map
+
+Right click layer → Properties → Symbology.
+
+Suggested colors:
+
+Areas → Light yellow
+
+Gardens → Green
+
+Highways → Red line
+
+Railway → Black line
+
+Stations → Blue point
+
+Restaurants → Orange point
+
+Hospitals → Red cross
+
+Buildings → Grey
+
+🔟 Add Labels
+
+Right click layer → Properties → Labels.
+
+Select Single Labels.
+
+Choose field name.
+
+1️⃣1️⃣ Export Map
+
+Project → New Print Layout
+
+Add:
+
+Map
+
+Title
+
+Legend
+
+Scale
+
+North Arrow
+
+Export as PDF or Image.

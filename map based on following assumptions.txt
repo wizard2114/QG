@@ -1,0 +1,320 @@
+Q1) Create a map based on following assumptions 
+1. Add 1 Highways (id= "375" ) 
+2. Add 6 Farms (id, own_name) (2 farms near Highway) 
+3. Add 4 narrow Paths between farms (id) 
+4. Add a main road that passes near farms and touches the highway. 
+5. Add 2 Farm houses in any two farms ( id, frm_id). 
+6. Add 4 Residential areas. (at-least  one near farm and one near main road) 
+7. Add two Primary Schools  
+8. Add a Bus stop and an Auto Stand near a main road. 
+9. Add a Grampanchayat office 
+10. Add 4 wells (3 in farms and 1 in residential area)
+
+Below are the clear steps to implement this map in QGIS for 
+your GIS practical exam.
+
+
+1️⃣ Add Highway
+
+Go to Layer → Create Layer → New Shapefile Layer.
+
+Select Geometry Type → Line.
+
+Add field:
+
+id → Text
+
+Save as Highway.shp.
+
+Enable Toggle Editing.
+
+Click Add Line Feature and draw one highway line.
+
+Enter attribute:
+
+id
+375
+
+Save edits.
+
+2️⃣ Add Farms
+
+Layer → Create Layer → New Shapefile Layer.
+
+Geometry: Polygon.
+
+Fields:
+
+id → Integer
+
+own_name → Text
+
+Save as Farm.shp.
+
+Turn Editing ON.
+
+Use Add Polygon Feature and draw 6 farms.
+
+Make sure 2 farms are near the highway.
+
+Example attributes:
+
+id	own_name
+1	Patil
+2	Naik
+3	Sawant
+4	Kamble
+5	Desai
+6	Joshi
+
+3️⃣ Add Narrow Paths Between Farms
+
+Create New Shapefile Layer.
+
+Geometry: Line.
+
+Field:
+
+id → Integer
+
+Save as Path.shp.
+
+Draw 4 small paths connecting farms.
+
+Example:
+
+id
+1
+2
+3
+4
+
+4️⃣ Add Main Road
+
+Create Line layer named MainRoad.shp.
+
+Field:
+
+id → Integer
+
+Draw one main road:
+
+Passing near farms
+
+Connecting/touching the highway.
+
+5️⃣ Add Farm Houses
+
+Create Point layer called FarmHouse.shp.
+
+Fields:
+
+id → Integer
+
+frm_id → Integer
+
+Add 2 points inside two farms.
+
+Example:
+
+id	frm_id
+1	2
+2	5
+
+(frm_id = farm id)
+
+6️⃣ Add Residential Areas
+
+Create Polygon layer called Residential.shp.
+
+Fields:
+
+id → Integer
+
+Draw 4 residential areas:
+
+1 near farm
+
+1 near main road
+
+Example:
+
+id
+1
+2
+3
+4
+
+7️⃣ Add Primary Schools
+
+Create Point layer called School.shp.
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Add 2 schools.
+
+Example:
+
+id	name
+1	Primary School A
+2	Primary School B
+
+8️⃣ Add Bus Stop and Auto Stand
+
+Create Point layer called Transport.shp.
+
+Fields:
+
+id → Integer
+
+type → Text
+
+Add 2 points near main road.
+
+Example:
+
+id	type
+1	Bus Stop
+2	Auto Stand
+
+
+9️⃣ Add Grampanchayat Office
+
+Create Point layer called Office.shp.
+
+Fields:
+
+id → Integer
+
+name → Text
+
+Add 1 point.
+
+Example:
+
+id	name
+1	Grampanchayat
+
+
+🔟 Add Wells
+
+Create Point layer called Well.shp.
+
+Field:
+
+id → Integer
+
+Add 4 wells:
+
+3 inside farms
+
+1 inside residential area
+
+Example:
+
+id
+1
+2
+3
+4
+1️⃣1️⃣ Symbol Styling (Recommended)
+
+To make the map clear:
+
+Layer	     		Symbol
+
+Highway			Thick red line
+Main 			Road	Black line
+Farm				Light green polygon
+Paths				Thin dashed line
+Farm House		Small house icon
+Residential Area		Light grey polygon
+School			School icon
+Bus Stop			Bus icon
+Auto Stand		Auto/taxi icon
+Grampanchayat		Office/building icon
+Well				Blue circle
+
+
+
+
+Q2.Perform the following queries on above layers 
+1. Show all the farms that contains well. 
+2. Calculate area of each farm and Show the largest farm. 
+3. Show all the paths that intersect with Highways.  
+
+
+1️⃣ Show all the farms that contain a well
+Steps
+
+Go to Vector → Research Tools → Select by Location.
+
+Set the following:
+
+Select features from: Farm
+
+Where the features: contain
+
+By comparing to: Well
+
+Click Run.
+
+✅ All farm polygons containing wells will be selected and highlighted.
+
+2️⃣ Calculate area of each farm and show the largest farm
+Step A — Calculate Farm Area
+
+Right click Farm layer → Open Attribute Table.
+
+Click Toggle Editing (pencil icon).
+
+Click Field Calculator.
+
+Tick Create a new field.
+
+Enter:
+
+Field Name: farm_area
+
+Type: Decimal Number
+
+Expression:
+
+$area
+
+Click OK → Save edits.
+
+Step B — Show the Largest Farm
+
+Open Farm Attribute Table.
+
+Click Select by Expression.
+
+Enter:
+
+"farm_area" = maximum("farm_area")
+
+Click Select Features.
+
+✅ The largest farm polygon will be highlighted.
+
+3️⃣ Show all paths that intersect with Highway
+Steps
+
+Go to Vector → Research Tools → Select by Location.
+
+Set:
+
+Select features from: Path
+
+Where the features: intersect
+
+By comparing to: Highway
+
+Click Run.
+
+✅ All paths intersecting the highway will be selected.

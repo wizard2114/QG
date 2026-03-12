@@ -1,0 +1,118 @@
+Create a Map using above layers 
+Add the following 
+1. Add a North Pointer 
+2. Add Legend and Scale 
+3. Use "+" Symbol to indicate hospitals. 
+4. Use a symbol indicating Metro station for one of the railway station. 
+5. Save your map in JPEG format with 1200 dpi of resolution.  
+
+These are the steps to create the final map layout in QGIS using the layers you created.
+
+1️⃣ Open Print Layout
+
+Go to Project → New Print Layout.
+
+Enter a layout name (example: Residential_Map).
+
+Click OK.
+
+Click Add Map tool and drag a rectangle on the page to display your map.
+
+2️⃣ Add North Pointer
+
+Click Add Picture tool from toolbar.
+
+Draw a small box on the map layout.
+
+In Item Properties → Search Directory.
+
+Select North Arrow symbol.
+
+Adjust the size and position.
+
+3️⃣ Add Legend
+
+Click Add Legend tool.
+
+Draw legend box on the layout.
+
+In Item Properties:
+
+Remove unwanted layers if needed.
+
+Arrange the order (Area, Garden, Highway, Railway, etc.).
+
+4️⃣ Add Scale
+
+Click Add Scale Bar tool.
+
+Place it on the map.
+
+In Item Properties:
+
+Choose Style: Single Box or Line Ticks.
+
+Adjust Units → meters or kilometers.
+
+5️⃣ Use “+” Symbol for Hospitals
+
+Right click Hospital Layer → Properties.
+
+Go to Symbology.
+
+Click Simple Marker.
+
+Change Symbol Layer Type → Font Marker / Cross marker.
+
+Select "+" symbol.
+
+Change color to Red.
+
+Click OK.
+
+Hospitals will now appear as + symbols.
+
+6️⃣ Use Metro Station Symbol for One Railway Station
+
+Right click Railway Station layer → Properties.
+
+Go to Symbology.
+
+Click Categorized or Single Symbol.
+
+Change one station symbol to Metro / Train symbol:
+
+Choose SVG Marker → Transportation → metro/train icon.
+
+Click OK.
+
+Now one station will represent Metro Station.
+
+7️⃣ Export Map as JPEG (1200 DPI)
+
+In Print Layout, click
+Layout → Export as Image.
+
+Select JPEG format.
+
+In settings:
+
+Resolution (DPI): 1200
+
+Choose location and Save.
+
+✅ Your final map should include:
+
+Map of residential area
+
+North arrow
+
+Legend
+
+Scale bar
+
+Hospital (+ symbol)
+
+Metro station symbol
+
+Exported JPEG (1200 dpi)

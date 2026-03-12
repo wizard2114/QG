@@ -1,0 +1,105 @@
+Perform the following queries on above layers 
+1. Add a new column Garden_area  and calculate the area of  each garden 
+2. Show the largest garden. 
+3. Show all the railway tracks that intersect with Highways.  
+4. Find all the restaurants inside a garden. 
+ 5. Find all the railway tracks that do not intersects with highway
+
+Below are the steps to perform the required queries in QGIS on the layers you created earlier.
+
+1️⃣ Add a new column Garden_area and calculate the area of each garden
+Steps
+
+Right click Garden layer → Open Attribute Table.
+
+Click Toggle Editing (pencil icon).
+
+Click Field Calculator.
+
+Tick Create a new field.
+
+Enter:
+
+Output field name: Garden_area
+
+Output field type: Decimal number (real)
+
+In Expression box type:
+
+$area
+
+Click OK.
+
+The area of each garden polygon will appear in the new column.
+
+Click Save Edits → Turn off editing.
+
+2️⃣ Show the Largest Garden
+Steps
+
+Open Garden Attribute Table.
+
+Click Select by Expression.
+
+Enter this expression:
+
+"Garden_area" = maximum("Garden_area")
+
+Click Select Features.
+
+✅ The largest garden polygon will be highlighted on the map.
+
+3️⃣ Show all Railway Tracks that Intersect with Highways
+Steps
+
+Go to Vector → Research Tools → Select by Location.
+
+Set:
+
+Select features from: RailwayTrack
+
+Where the features: intersect
+
+By comparing to: Highway
+
+Click Run.
+
+✅ Railway tracks intersecting highways will be selected.
+
+4️⃣ Find all Restaurants inside a Garden
+Steps
+
+Go to Vector → Research Tools → Select by Location.
+
+Set:
+
+Select features from: Restaurant
+
+Where the features: within
+
+By comparing to: Garden
+
+Click Run.
+
+✅ Restaurants located inside garden polygons will be selected.
+
+5️⃣ Find all Railway Tracks that do NOT intersect with Highway
+Steps
+
+Go to Vector → Research Tools → Select by Location.
+
+Set:
+
+Select features from: RailwayTrack
+
+Where the features: intersect
+
+By comparing to: Highway
+
+Click Run.
+
+Now open RailwayTrack Attribute Table.
+
+Click Invert Selection.
+
+✅ This will show railway tracks that do NOT intersect with highways.
