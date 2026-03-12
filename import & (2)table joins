@@ -1,0 +1,209 @@
+Import “10n060e_20101117_gmted_mea300.tif” raster data which represent surface
+elevations map of India.
+To study the elevation of hilly area of North India, extract the required Raster area by Extent.
+Perform Terrain analysis using the above elevation map.
+
+Below are the step-by-step steps in QGIS to perform this GIS practical.
+
+1️⃣ Import Raster Data (Elevation Map)
+
+Open QGIS.
+
+Click Layer → Add Layer → Add Raster Layer.
+
+Click Browse.
+
+Select the file:
+
+10n060e_20101117_gmted_mea300.tif
+
+Click Add → Close.
+
+✅ The elevation map of India will appear in the map canvas.
+
+2️⃣ Extract Raster Area by Extent (North India Hilly Area)
+
+Go to Raster → Extraction → Clip Raster by Extent.
+
+Set:
+
+Input Layer: 10n060e_20101117_gmted_mea300
+
+Click Select Extent on Canvas.
+
+Drag a rectangle around North India (Himalayan region).
+
+Example area:
+
+Jammu & Kashmir
+
+Himachal Pradesh
+
+Uttarakhand
+
+Choose Output file location.
+
+Click Run.
+
+✅ The clipped raster of North India elevation will be created.
+
+3️⃣ Perform Terrain Analysis
+
+Terrain analysis helps understand slope, aspect, hillshade etc.
+
+A. Create Hillshade Map
+
+Go to Raster → Analysis → Hillshade.
+
+Select:
+
+Input layer: Clipped elevation raster
+
+Z factor: 1
+
+Azimuth: 315
+
+Altitude: 45
+
+Click Run.
+
+✅ This shows 3D shaded relief of mountains.
+
+B. Generate Slope Map
+
+Go to Raster → Analysis → Slope.
+
+Select:
+
+Input layer: Clipped elevation raster
+
+Output measurement: Degree
+
+Click Run.
+
+✅ This shows steepness of terrain.
+
+C. Generate Aspect Map
+
+Go to Raster → Analysis → Aspect.
+
+Select:
+
+Input layer: Clipped raster
+
+Click Run.
+
+✅ This shows direction of slope (North, South etc.).
+
+4️⃣ Style the Raster (Optional but recommended)
+
+Right click Raster Layer → Properties.
+
+Go to Symbology.
+
+Select Singleband Pseudocolor.
+
+Choose Terrain color ramp.
+
+This makes elevation visually clearer.
+
+5️⃣ Save the Output
+
+Right click generated raster (Slope / Hillshade / Aspect).
+
+Click Export → Save As.
+
+Save the files.
+
+
+
+Q2)) Perform Table Joins to join the population for population in California region.
+[Hint: use ca_tract_pop.csv and l_2013_06_tract file]
+
+Below are the steps to perform a Table Join in QGIS to join the population data with California tract layer.
+
+1️⃣ Import the Files
+Add Shapefile (California Tract Layer)
+
+Click Layer → Add Layer → Add Vector Layer.
+
+Browse and select:
+
+tl_2013_06_tract.shp
+
+Click Add.
+
+This layer contains California census tract boundaries.
+
+Add CSV File (Population Data)
+
+Click Layer → Add Layer → Add Delimited Text Layer.
+
+Browse and select:
+
+ca_tract_pop.csv
+
+Select No Geometry (attribute table only).
+
+Click Add.
+
+Now the population table will appear in Layers panel.
+
+2️⃣ Check Common Join Field
+
+Both tables must have a common field.
+
+Common field is usually:
+
+GEOID
+
+Check by opening:
+
+Attribute Table of tl_2013_06_tract
+
+Attribute Table of ca_tract_pop
+
+Make sure both contain same GEOID values.
+
+3️⃣ Perform Table Join
+
+Right click tl_2013_06_tract layer.
+
+Click Properties.
+
+Select Joins tab.
+
+Click + (Add Join).
+
+Fill the options:
+
+Join Layer: ca_tract_pop
+
+Join Field: GEOID
+
+Target Field: GEOID
+
+Click OK.
+
+4️⃣ Verify the Join
+
+Open Attribute Table of tl_2013_06_tract.
+
+Scroll to the right.
+
+You will see population columns from ca_tract_pop.csv added to the tract layer.
+
+Example columns:
+
+GEOID	population
+06001400100	4200
+06001400200	3650
+5️⃣ Save Joined Layer (Optional but recommended)
+
+Right click tl_2013_06_tract.
+
+Click Export → Save Features As.
+
+Save as Joined_Population.shp.
+
+This creates a permanent joined dataset.
